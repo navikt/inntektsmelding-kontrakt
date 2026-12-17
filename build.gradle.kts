@@ -12,8 +12,12 @@ val javaTimeAdapterVersion = "1.1.3"
 group = "no.nav.sykepenger.kontrakter"
 version = "${dateFormat.format(Date())}-$gitHash"
 
+kotlin {
+    jvmToolchain(25)
+}
+
 plugins {
-    kotlin("jvm") version "1.6.0"
+    kotlin("jvm") version "2.5.0"
     java
     id("maven-publish")
 }
@@ -36,10 +40,6 @@ dependencies {
 
 repositories {
     mavenCentral()
-}
-
-configure<JavaPluginConvention> {
-    sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
 configure<PublishingExtension> {
