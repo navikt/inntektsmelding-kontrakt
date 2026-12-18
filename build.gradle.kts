@@ -12,8 +12,12 @@ val javaTimeAdapterVersion = "1.1.3"
 group = "no.nav.sykepenger.kontrakter"
 version = "${dateFormat.format(Date())}-$gitHash"
 
+kotlin {
+    jvmToolchain(25)
+}
+
 plugins {
-    kotlin("jvm") version "1.6.0"
+    kotlin("jvm") version "2.5.0"
     java
     id("maven-publish")
 }
@@ -32,14 +36,11 @@ dependencies {
     implementation("javax.validation:validation-api:2.0.1.Final")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 repositories {
     mavenCentral()
-}
-
-configure<JavaPluginConvention> {
-    sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
 configure<PublishingExtension> {
@@ -75,10 +76,6 @@ configure<PublishingExtension> {
             from(components["java"])
         }
     }
-}
-
-tasks.named<Test>("test") {
-    include("no/nav/inntektsmelding/**")
 }
 
 tasks.test {
