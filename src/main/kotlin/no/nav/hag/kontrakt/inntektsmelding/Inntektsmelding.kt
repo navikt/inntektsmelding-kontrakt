@@ -1,20 +1,24 @@
+@file:UseSerializers(UuidSerializer::class, LocalDateSerializer::class, LocalDateTimeSerializer::class, BigDecimalSerializer::class)
+
 package no.nav.hag.kontrakt.inntektsmelding
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
-import tools.jackson.core.JsonGenerator
 import tools.jackson.databind.annotation.JsonSerialize
-import java.io.IOException
 import java.math.BigDecimal
-import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
 import jakarta.validation.constraints.Pattern
-import tools.jackson.core.JacksonException
-import tools.jackson.databind.SerializationContext
-import tools.jackson.databind.ValueSerializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.UseSerializers
+import no.nav.hag.kontrakt.inntektsmelding.json.BigDecimalSerializer
+import no.nav.hag.kontrakt.inntektsmelding.json.PengeSerialiserer
+import no.nav.helsearbeidsgiver.utils.json.serializer.UuidSerializer
+import no.nav.helsearbeidsgiver.utils.json.serializer.LocalDateSerializer
+import no.nav.helsearbeidsgiver.utils.json.serializer.LocalDateTimeSerializer
 
+@Serializable
 data class Inntektsmelding @JsonCreator constructor(
 
     /** UUID Generert av inntektsmelding mottak*/
@@ -168,10 +172,3 @@ data class Inntektsmelding @JsonCreator constructor(
     val harFlereArbeidsforhold: Boolean = false
 )
 
-class PengeSerialiserer : ValueSerializer<BigDecimal>() {
-    /** Implement your desired money style here. */
-    @Throws(IOException::class, JacksonException::class)
-    override fun serialize(value: BigDecimal, jgen: JsonGenerator, provider: SerializationContext) {
-        jgen.writeString(value.setScale(2, RoundingMode.HALF_UP).toString())
-    }
-}
