@@ -1,19 +1,19 @@
-package no.nav.inntektsmeldingkontrakt
+package no.nav.hag.kontrakt.inntektsmelding
 
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.core.JsonGenerator
-import com.fasterxml.jackson.core.JsonProcessingException
-import com.fasterxml.jackson.databind.JsonSerializer
-import com.fasterxml.jackson.databind.SerializerProvider
-import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import tools.jackson.core.JsonGenerator
+import tools.jackson.databind.annotation.JsonSerialize
 import java.io.IOException
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
-import javax.validation.constraints.Pattern
+import jakarta.validation.constraints.Pattern
+import tools.jackson.core.JacksonException
+import tools.jackson.databind.SerializationContext
+import tools.jackson.databind.ValueSerializer
 
 data class Inntektsmelding @JsonCreator constructor(
 
@@ -168,10 +168,10 @@ data class Inntektsmelding @JsonCreator constructor(
     val harFlereArbeidsforhold: Boolean = false
 )
 
-class PengeSerialiserer : JsonSerializer<BigDecimal>() {
-    @Throws(IOException::class, JsonProcessingException::class)
-    override fun serialize(value: BigDecimal, jgen: JsonGenerator, provider: SerializerProvider) {
-        // put your desired money style here
+class PengeSerialiserer : ValueSerializer<BigDecimal>() {
+    /** Implement your desired money style here. */
+    @Throws(IOException::class, JacksonException::class)
+    override fun serialize(value: BigDecimal, jgen: JsonGenerator, provider: SerializationContext) {
         jgen.writeString(value.setScale(2, RoundingMode.HALF_UP).toString())
     }
 }

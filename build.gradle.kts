@@ -3,11 +3,10 @@ import java.time.ZoneId
 import java.util.Date
 import java.util.TimeZone
 
-
-val dateFormat = SimpleDateFormat("yyyy.MM.dd-hh-mm")
-dateFormat.timeZone = TimeZone.getTimeZone(ZoneId.of("Europe/Oslo"))
+val dateFormat = SimpleDateFormat("yyyy.MM.dd-hh-mm").also {
+    it.timeZone = TimeZone.getTimeZone(ZoneId.of("Europe/Oslo"))
+}
 val gitHash = System.getenv("GITHUB_SHA")?.takeLast(5) ?: "local-build"
-val javaTimeAdapterVersion = "1.1.3"
 
 group = "no.nav.sykepenger.kontrakter"
 version = "${dateFormat.format(Date())}-$gitHash"
@@ -22,20 +21,19 @@ plugins {
     id("maven-publish")
 }
 
-val jacksonVersion = "2.21.2"
-
 dependencies {
-    implementation(kotlin("stdlib"))
-    implementation("com.migesok", "jaxb-java-time-adapters", javaTimeAdapterVersion)
-    implementation(platform("com.fasterxml.jackson:jackson-bom:$jacksonVersion"))
-    implementation("com.fasterxml.jackson.core:jackson-core")
-    implementation("com.fasterxml.jackson.core:jackson-annotations")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("javax.validation:validation-api:2.0.1.Final")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.2")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.2")
+    val jacksonVersion = "3.3.1"
+    val jakartaVersion = "3.1.1"
+    val junitJupiterVersion = "6.1.3"
+
+    implementation(platform("tools.jackson:jackson-bom:$jacksonVersion"))
+    implementation("tools.jackson.core:jackson-databind")
+
+    implementation("jakarta.validation:jakarta.validation-api:$jakartaVersion")
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:$junitJupiterVersion")
+
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitJupiterVersion")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

@@ -1,8 +1,8 @@
-package no.nav.inntektsmeldingkontrakt
+package no.nav.hag.kontrakt.inntektsmelding
 
 import com.fasterxml.jackson.annotation.JsonFormat
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import tools.jackson.databind.annotation.JsonSerialize
 import java.math.BigDecimal
 import java.time.LocalDate
 
