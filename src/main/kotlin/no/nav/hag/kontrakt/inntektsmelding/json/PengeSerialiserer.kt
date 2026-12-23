@@ -9,7 +9,6 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 class PengeSerialiserer : ValueSerializer<BigDecimal>() {
-    /** Implement your desired money style here. */
     @Throws(IOException::class, JacksonException::class)
     override fun serialize(value: BigDecimal, jgen: JsonGenerator, provider: SerializationContext) {
         jgen.writeString(value.setScale(2, RoundingMode.HALF_UP).toString())
