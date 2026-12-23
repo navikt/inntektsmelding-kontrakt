@@ -2,7 +2,8 @@ package no.nav.hag.kontrakt.inntektsmelding
 
 import com.fasterxml.jackson.annotation.JsonFormat
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import no.nav.hag.kontrakt.inntektsmelding.json.PengeSerialiserer
+import tools.jackson.databind.annotation.JsonSerialize
 import java.math.BigDecimal
 import java.time.LocalDate
 
