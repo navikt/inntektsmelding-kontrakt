@@ -1,4 +1,4 @@
-package no.nav.hag.kontrakt.inntektsmelding
+package no.nav.inntektsmeldingkontrakt
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

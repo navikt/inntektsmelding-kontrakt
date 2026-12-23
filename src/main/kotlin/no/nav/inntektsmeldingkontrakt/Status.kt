@@ -1,4 +1,4 @@
-package no.nav.hag.kontrakt.inntektsmelding
+package no.nav.inntektsmeldingkontrakt
 
 enum class Status {
     GYLDIG, MANGELFULL
