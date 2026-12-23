@@ -1,4 +1,4 @@
-package no.nav.inntektsmeldingkontrakt
+package no.nav.hag.kontrakt.inntektsmelding
 
 import com.fasterxml.jackson.annotation.JsonProperty
 import java.time.LocalDate

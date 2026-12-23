@@ -1,15 +1,14 @@
-package no.nav.inntektsmelding.kontrakt.serde
+package no.nav.hag.kontrakt.inntektsmelding.json
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import no.nav.inntektsmeldingkontrakt.Arbeidsgivertype
-import no.nav.inntektsmeldingkontrakt.AvsenderSystem
-import no.nav.inntektsmeldingkontrakt.Format
-import no.nav.inntektsmeldingkontrakt.InntektEndringAarsak
-import no.nav.inntektsmeldingkontrakt.Inntektsmelding
-import no.nav.inntektsmeldingkontrakt.MottaksKanal
-import no.nav.inntektsmeldingkontrakt.Periode
-import no.nav.inntektsmeldingkontrakt.Refusjon
-import no.nav.inntektsmeldingkontrakt.Status
+import no.nav.hag.kontrakt.inntektsmelding.Arbeidsgivertype
+import no.nav.hag.kontrakt.inntektsmelding.AvsenderSystem
+import no.nav.hag.kontrakt.inntektsmelding.Format
+import no.nav.hag.kontrakt.inntektsmelding.InntektEndringAarsak
+import no.nav.hag.kontrakt.inntektsmelding.Inntektsmelding
+import no.nav.hag.kontrakt.inntektsmelding.MottaksKanal
+import no.nav.hag.kontrakt.inntektsmelding.Periode
+import no.nav.hag.kontrakt.inntektsmelding.Refusjon
+import no.nav.hag.kontrakt.inntektsmelding.Status
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -21,9 +20,9 @@ import java.time.LocalDate
 import java.time.Month
 import java.util.UUID
 
-class JacksonJsonConfigTest {
+class CustomObjectMapperTest {
 
-    val objectMapper: ObjectMapper = JacksonJsonConfig.opprettObjectMapper()
+    val objectMapper = customObjectMapper()
 
     companion object {
         private val foersteJanuar = LocalDate.of(2019, 1, 1)
@@ -74,8 +73,8 @@ class JacksonJsonConfigTest {
         val deserialsertInntektsmelding =
             objectMapper.readValue(serialisertInntektsmelding, Inntektsmelding::class.java)
         assertEquals(
-            inntektsmelding.arbeidsgiverperioder.get(0),
-            deserialsertInntektsmelding.arbeidsgiverperioder.get(0)
+            inntektsmelding.arbeidsgiverperioder[0],
+            deserialsertInntektsmelding.arbeidsgiverperioder[0]
         )
         assertEquals(BigDecimal("249000.52"), deserialsertInntektsmelding.beregnetInntekt)
         skalInneholdeTekst(
@@ -166,8 +165,8 @@ class JacksonJsonConfigTest {
         val deserialsertInntektsmelding =
             objectMapper.readValue(serialisertInntektsmelding, Inntektsmelding::class.java)
         assertEquals(
-            inntektsmelding.arbeidsgiverperioder.get(0),
-            deserialsertInntektsmelding.arbeidsgiverperioder.get(0)
+            inntektsmelding.arbeidsgiverperioder[0],
+            deserialsertInntektsmelding.arbeidsgiverperioder[0]
         )
         assertEquals(BigDecimal("249000.52"), deserialsertInntektsmelding.beregnetInntekt)
         assertNull(inntektsmelding.vedtaksperiodeId)
