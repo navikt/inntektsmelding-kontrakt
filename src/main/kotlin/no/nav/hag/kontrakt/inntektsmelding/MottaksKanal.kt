@@ -1,4 +1,4 @@
-package no.nav.inntektsmeldingkontrakt
+package no.nav.hag.kontrakt.inntektsmelding
 
 enum class MottaksKanal {
     ALTINN,
