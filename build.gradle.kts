@@ -3,56 +3,39 @@ import java.time.ZoneId
 import java.util.Date
 import java.util.TimeZone
 
-
-val dateFormat = SimpleDateFormat("yyyy.MM.dd-hh-mm")
-dateFormat.timeZone = TimeZone.getTimeZone(ZoneId.of("Europe/Oslo"))
+val dateFormat = SimpleDateFormat("yyyy.MM.dd-hh-mm").also {
+    it.timeZone = TimeZone.getTimeZone(ZoneId.of("Europe/Oslo"))
+}
 val gitHash = System.getenv("GITHUB_SHA")?.takeLast(5) ?: "local-build"
-val javaTimeAdapterVersion = "1.1.3"
 
-group = "no.nav.sykepenger.kontrakter"
-version = "${dateFormat.format(Date())}-$gitHash"
+val group = "no.nav.sykepenger.kontrakter"
+val version = "${dateFormat.format(Date())}-$gitHash"
+
+plugins {
+    kotlin("jvm")
+    kotlin("plugin.serialization")
+    id("maven-publish")
+}
 
 kotlin {
     jvmToolchain(25)
 }
 
-plugins {
-    kotlin("jvm") version "2.5.0"
-    java
-    id("maven-publish")
+tasks {
+    test {
+        useJUnitPlatform()
+    }
 }
-
-val jacksonVersion = "2.21.2"
-
-dependencies {
-    implementation(kotlin("stdlib"))
-    implementation("com.migesok", "jaxb-java-time-adapters", javaTimeAdapterVersion)
-    implementation(platform("com.fasterxml.jackson:jackson-bom:$jacksonVersion"))
-    implementation("com.fasterxml.jackson.core:jackson-core")
-    implementation("com.fasterxml.jackson.core:jackson-annotations")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-    implementation("javax.validation:validation-api:2.0.1.Final")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.8.2")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.8.2")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+java {
+    withSourcesJar()
 }
 
 repositories {
     mavenCentral()
+    mavenNav("*")
 }
 
 configure<PublishingExtension> {
-    repositories {
-        maven {
-            url = uri("https://maven.pkg.github.com/navikt/inntektsmelding-kontrakt")
-            credentials {
-                username = System.getenv("GITHUB_USERNAME")
-                password = System.getenv("GITHUB_PASSWORD")
-            }
-        }
-    }
     publications {
         create<MavenPublication>("mavenJava") {
 
@@ -78,6 +61,34 @@ configure<PublishingExtension> {
     }
 }
 
-tasks.test {
-    useJUnitPlatform()
+dependencies {
+    val jacksonVersion = "3.3.1"
+    val jakartaVersion = "3.1.1"
+    val junitJupiterVersion = "6.1.3"
+    val kotlinxSerializationVersion = "1.13.0"
+    val utilsVersion = "0.10.4"
+
+    implementation(platform("tools.jackson:jackson-bom:$jacksonVersion"))
+    implementation("tools.jackson.core:jackson-databind")
+
+    implementation("jakarta.validation:jakarta.validation-api:$jakartaVersion")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlinxSerializationVersion")
+    implementation("no.nav.helsearbeidsgiver:utils:$utilsVersion")
+
+    testImplementation(testFixtures("no.nav.helsearbeidsgiver:utils:$utilsVersion"))
+    testImplementation("org.junit.jupiter:junit-jupiter-api:$junitJupiterVersion")
+
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitJupiterVersion")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+fun RepositoryHandler.mavenNav(repo: String): MavenArtifactRepository {
+    val githubPassword = project.property("githubPassword") as String
+    return maven {
+        setUrl("https://maven.pkg.github.com/navikt/$repo")
+        credentials {
+            username = "x-access-token"
+            password = githubPassword
+        }
+    }
 }
