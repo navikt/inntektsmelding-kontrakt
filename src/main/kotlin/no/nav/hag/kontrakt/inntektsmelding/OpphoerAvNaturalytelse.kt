@@ -15,22 +15,17 @@ import java.time.LocalDate
 
 @Serializable
 data class OpphoerAvNaturalytelse(
-
-        /** Type Naturalytelse som faller bort i stønadsperioden og som ikke blir erstattet skal meldes inn.  */
-        @JsonProperty("naturalytelse")
-        val naturalytelse: Naturalytelse? = null,
-
-        /** Må oppgis dersom naturalytelsestype angis. Fra og med dato naturalytelsen bortfaller, dvs. den datoen NAV skal
-         * erstatte den bortfalte ytelsen.  */
-        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-        @JsonProperty("fom")
-        val fom: LocalDate? = null,
-
-        /** Må oppgis dersom naturalytelsestype angis. Beløpet for naturalytelsen som faller bort. Beløpet oppgis som
-         * månedsbeløp.
-         */
-        @field: JsonSerialize(using = PengeSerialiserer::class)
-        @JsonProperty("beloepPrMnd")
-        val beloepPrMnd: BigDecimal? = null
-
+    /** Type Naturalytelse som faller bort i stønadsperioden og som ikke blir erstattet skal meldes inn. */
+    @JsonProperty("naturalytelse")
+    val naturalytelse: Naturalytelse? = null,
+    /** Må oppgis dersom naturalytelsestype angis. Fra og med dato naturalytelsen bortfaller, dvs. den datoen NAV skal
+     * erstatte den bortfalte ytelsen. */
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonProperty("fom")
+    val fom: LocalDate? = null,
+    /** Må oppgis dersom naturalytelsestype angis. Beløpet for naturalytelsen som faller bort. Beløpet oppgis som
+     * månedsbeløp. */
+    @field:JsonSerialize(using = PengeSerialiserer::class)
+    @JsonProperty("beloepPrMnd")
+    val beloepPrMnd: BigDecimal? = null,
 )

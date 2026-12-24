@@ -10,9 +10,11 @@ import no.nav.helsearbeidsgiver.utils.json.serializer.LocalDateSerializer
 import java.time.LocalDate
 
 @Serializable
-data class Periode @JsonCreator constructor(
+data class Periode
+    @JsonCreator
+    constructor(
         @JsonProperty("fom")
         val fom: LocalDate,
         @JsonProperty("tom")
-        val tom: LocalDate
-)
+        val tom: LocalDate,
+    )

@@ -21,7 +21,6 @@ import java.time.Month
 import java.util.UUID
 
 class CustomObjectMapperTest {
-
     val objectMapper = customObjectMapper()
 
     companion object {
@@ -31,42 +30,43 @@ class CustomObjectMapperTest {
 
     @Test
     fun skal_deserialisere_dato_og_penger() {
-        val inntektsmelding = Inntektsmelding(
-            inntektsmeldingId = "ENLANGIDENTIFIKATOR",
-            arbeidstakerFnr = "00000000000",
-            arbeidstakerAktorId = "00000000000",
-            refusjon = Refusjon(),
-            endringIRefusjoner = emptyList(),
-            opphoerAvNaturalytelser = emptyList(),
-            gjenopptakelseNaturalytelser = emptyList(),
-            status = Status.GYLDIG,
-            arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
-            arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
-            beregnetInntekt = BigDecimal("249000.516"),
-            inntektsdato = LocalDate.of(2023, Month.OCTOBER, 13),
-            arkivreferanse = "AR123",
-            ferieperioder = emptyList(),
-            mottattDato = foersteJanuar.atStartOfDay(),
-            foersteFravaersdag = foersteJanuar,
-            naerRelasjon = true,
-            avsenderSystem = AvsenderSystem("AltinnPortal", "1.0"),
-            innsenderFulltNavn = "",
-            innsenderTelefon = ""
-        )
+        val inntektsmelding =
+            Inntektsmelding(
+                inntektsmeldingId = "ENLANGIDENTIFIKATOR",
+                arbeidstakerFnr = "00000000000",
+                arbeidstakerAktorId = "00000000000",
+                refusjon = Refusjon(),
+                endringIRefusjoner = emptyList(),
+                opphoerAvNaturalytelser = emptyList(),
+                gjenopptakelseNaturalytelser = emptyList(),
+                status = Status.GYLDIG,
+                arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
+                arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
+                beregnetInntekt = BigDecimal("249000.516"),
+                inntektsdato = LocalDate.of(2023, Month.OCTOBER, 13),
+                arkivreferanse = "AR123",
+                ferieperioder = emptyList(),
+                mottattDato = foersteJanuar.atStartOfDay(),
+                foersteFravaersdag = foersteJanuar,
+                naerRelasjon = true,
+                avsenderSystem = AvsenderSystem("AltinnPortal", "1.0"),
+                innsenderFulltNavn = "",
+                innsenderTelefon = "",
+            )
 
         val serialisertInntektsmelding = objectMapper.writeValueAsString(inntektsmelding)
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"fom":"2019-01-01""""
+            """"fom":"2019-01-01"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"beregnetInntekt":"249000.52""""
+            """"beregnetInntekt":"249000.52"""",
         )
         println(serialisertInntektsmelding)
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"inntektsdato":"2023-10-13""""
+            """"inntektsdato":"2023-10-13"""",
         )
         println(serialisertInntektsmelding)
 
@@ -74,91 +74,93 @@ class CustomObjectMapperTest {
             objectMapper.readValue(serialisertInntektsmelding, Inntektsmelding::class.java)
         assertEquals(
             inntektsmelding.arbeidsgiverperioder[0],
-            deserialsertInntektsmelding.arbeidsgiverperioder[0]
+            deserialsertInntektsmelding.arbeidsgiverperioder[0],
         )
         assertEquals(BigDecimal("249000.52"), deserialsertInntektsmelding.beregnetInntekt)
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"avsenderSystem":{"navn":"AltinnPortal","versjon":"1.0"}"""
+            """"avsenderSystem":{"navn":"AltinnPortal","versjon":"1.0"}""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"forespurt":false"""
+            """"forespurt":false""",
         )
     }
 
     @Test
     fun skal_deserialisere_im_fra_nav_no() {
-        val inntektsmelding = Inntektsmelding(
-            inntektsmeldingId = "ENLANGIDENTIFIKATOR",
-            arbeidstakerFnr = "00000000000",
-            arbeidstakerAktorId = "00000000000",
-            refusjon = Refusjon(),
-            endringIRefusjoner = emptyList(),
-            opphoerAvNaturalytelser = emptyList(),
-            gjenopptakelseNaturalytelser = emptyList(),
-            status = Status.GYLDIG,
-            arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
-            arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
-            beregnetInntekt = BigDecimal("249000.516"),
-            inntektsdato = LocalDate.of(2023, Month.OCTOBER, 13),
-            arkivreferanse = "AR123",
-            ferieperioder = emptyList(),
-            mottattDato = foersteJanuar.atStartOfDay(),
-            foersteFravaersdag = foersteJanuar,
-            naerRelasjon = true,
-            avsenderSystem = AvsenderSystem("NAV_NO", "1.0"),
-            innsenderFulltNavn = "Test Testesen",
-            innsenderTelefon = "12345678",
-            inntektEndringAarsaker = listOf(
-                InntektEndringAarsak(
-                    aarsak = "TestAArsak",
-                    perioder = listOf(Periode(foersteJanuar, andreJanuar)),
-                    gjelderFra = foersteJanuar,
-                    bleKjent = andreJanuar
-                )
-            ),
-            mottaksKanal = MottaksKanal.NAV_NO,
-            format = Format.Arbeidsgiveropplysninger,
-            forespurt = true,
-        )
+        val inntektsmelding =
+            Inntektsmelding(
+                inntektsmeldingId = "ENLANGIDENTIFIKATOR",
+                arbeidstakerFnr = "00000000000",
+                arbeidstakerAktorId = "00000000000",
+                refusjon = Refusjon(),
+                endringIRefusjoner = emptyList(),
+                opphoerAvNaturalytelser = emptyList(),
+                gjenopptakelseNaturalytelser = emptyList(),
+                status = Status.GYLDIG,
+                arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
+                arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
+                beregnetInntekt = BigDecimal("249000.516"),
+                inntektsdato = LocalDate.of(2023, Month.OCTOBER, 13),
+                arkivreferanse = "AR123",
+                ferieperioder = emptyList(),
+                mottattDato = foersteJanuar.atStartOfDay(),
+                foersteFravaersdag = foersteJanuar,
+                naerRelasjon = true,
+                avsenderSystem = AvsenderSystem("NAV_NO", "1.0"),
+                innsenderFulltNavn = "Test Testesen",
+                innsenderTelefon = "12345678",
+                inntektEndringAarsaker =
+                    listOf(
+                        InntektEndringAarsak(
+                            aarsak = "TestAArsak",
+                            perioder = listOf(Periode(foersteJanuar, andreJanuar)),
+                            gjelderFra = foersteJanuar,
+                            bleKjent = andreJanuar,
+                        ),
+                    ),
+                mottaksKanal = MottaksKanal.NAV_NO,
+                format = Format.Arbeidsgiveropplysninger,
+                forespurt = true,
+            )
 
         val serialisertInntektsmelding = objectMapper.writeValueAsString(inntektsmelding)
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"fom":"2019-01-01""""
+            """"fom":"2019-01-01"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"beregnetInntekt":"249000.52""""
+            """"beregnetInntekt":"249000.52"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"inntektsdato":"2023-10-13""""
+            """"inntektsdato":"2023-10-13"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"avsenderSystem":{"navn":"NAV_NO","versjon":"1.0"}"""
+            """"avsenderSystem":{"navn":"NAV_NO","versjon":"1.0"}""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"inntektEndringAarsaker":[{"aarsak":"TestAArsak","perioder":[{"fom":"2019-01-01","tom":"2019-01-02"}],"gjelderFra":"2019-01-01","bleKjent":"2019-01-02"}]"""
+            """"inntektEndringAarsaker":[{"aarsak":"TestAArsak","perioder":[{"fom":"2019-01-01","tom":"2019-01-02"}],"gjelderFra":"2019-01-01","bleKjent":"2019-01-02"}]""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"mottaksKanal":"NAV_NO""""
+            """"mottaksKanal":"NAV_NO"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"format":"Arbeidsgiveropplysninger""""
+            """"format":"Arbeidsgiveropplysninger"""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"naerRelasjon":true"""
+            """"naerRelasjon":true""",
         )
         skalInneholdeTekst(
             serialisertInntektsmelding,
-            """"forespurt":true"""
+            """"forespurt":true""",
         )
 
         println(serialisertInntektsmelding)
@@ -166,7 +168,7 @@ class CustomObjectMapperTest {
             objectMapper.readValue(serialisertInntektsmelding, Inntektsmelding::class.java)
         assertEquals(
             inntektsmelding.arbeidsgiverperioder[0],
-            deserialsertInntektsmelding.arbeidsgiverperioder[0]
+            deserialsertInntektsmelding.arbeidsgiverperioder[0],
         )
         assertEquals(BigDecimal("249000.52"), deserialsertInntektsmelding.beregnetInntekt)
         assertNull(inntektsmelding.vedtaksperiodeId)
@@ -186,39 +188,41 @@ class CustomObjectMapperTest {
         val innsenderTelefon = "+47 123 45 678"
         val begrunnelseForReduksjonEllerIkkeUtbetalt = "Ferie kanskje?"
         val bruttoUtbetalt = BigDecimal(12345.67)
-        val inntektsmelding = Inntektsmelding(
-            inntektsmeldingId = "ENLANGIDENTIFIKATOR",
-            arbeidstakerFnr = "00000000000",
-            arbeidstakerAktorId = "00000000000",
-            refusjon = Refusjon(),
-            endringIRefusjoner = emptyList(),
-            opphoerAvNaturalytelser = emptyList(),
-            gjenopptakelseNaturalytelser = emptyList(),
-            status = Status.GYLDIG,
-            arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
-            arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
-            beregnetInntekt = BigDecimal("249000.516"),
-            arkivreferanse = "AR123",
-            ferieperioder = listOf(
-                Periode(
-                    fom = foersteJanuar,
-                    tom = foersteJanuar
-                ),
-                Periode(
-                    fom = andreJanuar,
-                    tom = andreJanuar
-                )
-            ),
-            mottattDato = foersteJanuar.atStartOfDay(),
-            foersteFravaersdag = foersteJanuar,
-            naerRelasjon = true,
-            innsenderFulltNavn = innsenderFulltNavn,
-            innsenderTelefon = innsenderTelefon,
-            begrunnelseForReduksjonEllerIkkeUtbetalt = begrunnelseForReduksjonEllerIkkeUtbetalt,
-            bruttoUtbetalt = bruttoUtbetalt,
-            mottaksKanal = MottaksKanal.NAV_NO,
-            format = Format.Arbeidsgiveropplysninger,
-        )
+        val inntektsmelding =
+            Inntektsmelding(
+                inntektsmeldingId = "ENLANGIDENTIFIKATOR",
+                arbeidstakerFnr = "00000000000",
+                arbeidstakerAktorId = "00000000000",
+                refusjon = Refusjon(),
+                endringIRefusjoner = emptyList(),
+                opphoerAvNaturalytelser = emptyList(),
+                gjenopptakelseNaturalytelser = emptyList(),
+                status = Status.GYLDIG,
+                arbeidsgivertype = Arbeidsgivertype.VIRKSOMHET,
+                arbeidsgiverperioder = listOf(Periode(foersteJanuar, andreJanuar)),
+                beregnetInntekt = BigDecimal("249000.516"),
+                arkivreferanse = "AR123",
+                ferieperioder =
+                    listOf(
+                        Periode(
+                            fom = foersteJanuar,
+                            tom = foersteJanuar,
+                        ),
+                        Periode(
+                            fom = andreJanuar,
+                            tom = andreJanuar,
+                        ),
+                    ),
+                mottattDato = foersteJanuar.atStartOfDay(),
+                foersteFravaersdag = foersteJanuar,
+                naerRelasjon = true,
+                innsenderFulltNavn = innsenderFulltNavn,
+                innsenderTelefon = innsenderTelefon,
+                begrunnelseForReduksjonEllerIkkeUtbetalt = begrunnelseForReduksjonEllerIkkeUtbetalt,
+                bruttoUtbetalt = bruttoUtbetalt,
+                mottaksKanal = MottaksKanal.NAV_NO,
+                format = Format.Arbeidsgiveropplysninger,
+            )
 
         val serialisertInntektsmelding = objectMapper.writeValueAsString(inntektsmelding)
 
@@ -232,7 +236,7 @@ class CustomObjectMapperTest {
         assertEquals(innsenderTelefon, deserialsertInntektsmelding.innsenderTelefon)
         assertEquals(
             begrunnelseForReduksjonEllerIkkeUtbetalt,
-            deserialsertInntektsmelding.begrunnelseForReduksjonEllerIkkeUtbetalt
+            deserialsertInntektsmelding.begrunnelseForReduksjonEllerIkkeUtbetalt,
         )
         assertEquals(bruttoUtbetalt.setScale(2, RoundingMode.HALF_UP), deserialsertInntektsmelding.bruttoUtbetalt)
         assertEquals(MottaksKanal.NAV_NO, deserialsertInntektsmelding.mottaksKanal)
@@ -240,7 +244,10 @@ class CustomObjectMapperTest {
         assertFalse(deserialsertInntektsmelding.forespurt)
     }
 
-    private fun skalInneholdeTekst(serialisertInntektsmelding: String, tekst: String) {
+    private fun skalInneholdeTekst(
+        serialisertInntektsmelding: String,
+        tekst: String,
+    ) {
         assertTrue(serialisertInntektsmelding.contains(tekst.trimIndent()))
     }
 }

@@ -11,11 +11,11 @@ import java.time.LocalDate
 @Serializable
 data class InntektEndringAarsak(
     @JsonProperty("aarsak")
-    val aarsak : String,
+    val aarsak: String,
     @JsonProperty("perioder")
-    val perioder : List<Periode>? = null,
+    val perioder: List<Periode>? = null,
     @JsonProperty("gjelderFra")
-    val gjelderFra : LocalDate? = null,
+    val gjelderFra: LocalDate? = null,
     @JsonProperty("bleKjent")
-    val bleKjent: LocalDate? = null
+    val bleKjent: LocalDate? = null,
 )

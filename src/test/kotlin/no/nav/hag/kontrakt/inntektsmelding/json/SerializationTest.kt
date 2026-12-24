@@ -79,11 +79,11 @@ private fun mockInntektsmelding(): Inntektsmelding =
             listOf(
                 EndringIRefusjon(
                     endringsdato = 1.september,
-                    beloep = 20_000.0.toBigDecimal()
+                    beloep = 20_000.0.toBigDecimal(),
                 ),
                 EndringIRefusjon(
                     endringsdato = 1.oktober,
-                    beloep = 10_000.0.toBigDecimal()
+                    beloep = 10_000.0.toBigDecimal(),
                 ),
             ),
         opphoerAvNaturalytelser =
@@ -91,12 +91,12 @@ private fun mockInntektsmelding(): Inntektsmelding =
                 OpphoerAvNaturalytelse(
                     naturalytelse = Naturalytelse.BEDRIFTSBARNEHAGEPLASS,
                     fom = 1.juni,
-                    beloepPrMnd = 5.0.toBigDecimal()
+                    beloepPrMnd = 5.0.toBigDecimal(),
                 ),
                 OpphoerAvNaturalytelse(
                     naturalytelse = Naturalytelse.BESOEKSREISERHJEMMETANNET,
                     fom = 7.juli,
-                    beloepPrMnd = 10_000.0.toBigDecimal()
+                    beloepPrMnd = 10_000.0.toBigDecimal(),
                 ),
             ),
         gjenopptakelseNaturalytelser =
@@ -104,19 +104,19 @@ private fun mockInntektsmelding(): Inntektsmelding =
                 GjenopptakelseNaturalytelse(
                     naturalytelse = Naturalytelse.BESOEKSREISERHJEMMETANNET,
                     fom = 8.august,
-                    beloepPrMnd = 10_000.0.toBigDecimal()
-                )
+                    beloepPrMnd = 10_000.0.toBigDecimal(),
+                ),
             ),
         arbeidsgiverperioder =
             listOf(
                 Periode(
                     fom = 27.mai,
-                    tom = 31.mai
+                    tom = 31.mai,
                 ),
                 Periode(
                     fom = 6.juni,
-                    tom = 16.juni
-                )
+                    tom = 16.juni,
+                ),
             ),
         status = Status.GYLDIG,
         arkivreferanse = randomDigitString(6),
@@ -124,12 +124,12 @@ private fun mockInntektsmelding(): Inntektsmelding =
             listOf(
                 Periode(
                     fom = 1.mars,
-                    tom = 10.mars
+                    tom = 10.mars,
                 ),
                 Periode(
                     fom = 26.mars,
-                    tom = 4.april
-                )
+                    tom = 4.april,
+                ),
             ),
         foersteFravaersdag = 6.juni,
         mottattDato = 15.juli.atTime(12, 0),
@@ -143,27 +143,28 @@ private fun mockInntektsmelding(): Inntektsmelding =
             listOf(
                 InntektEndringAarsak(
                     aarsak = "Stivbeint type",
-                    perioder = listOf(
-                        Periode(
-                            fom = 1.januar,
-                            tom = 31.januar
-                        )
-                    ),
+                    perioder =
+                        listOf(
+                            Periode(
+                                fom = 1.januar,
+                                tom = 31.januar,
+                            ),
+                        ),
                     gjelderFra = null,
-                    bleKjent = null
+                    bleKjent = null,
                 ),
                 InntektEndringAarsak(
                     aarsak = "Lettbeint type",
                     perioder = emptyList(),
                     gjelderFra = 1.januar,
-                    bleKjent = null
+                    bleKjent = null,
                 ),
                 InntektEndringAarsak(
                     aarsak = "Hjulbeint type",
                     perioder = emptyList(),
                     gjelderFra = null,
-                    bleKjent = 1.februar
-                )
+                    bleKjent = 1.februar,
+                ),
             ),
         arsakTilInnsending = ArsakTilInnsending.Ny,
         mottaksKanal = MottaksKanal.NAV_NO,
