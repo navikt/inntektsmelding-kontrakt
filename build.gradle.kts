@@ -77,14 +77,14 @@ dependencies {
     configurations.named("ktlint") {
         resolutionStrategy.dependencySubstitution {
             substitute(module("org.lz4:lz4-java"))
-                .using(module("at.yawk.lz4:lz4-java:1.8.1"))
+                .using(module("at.yawk.lz4:lz4-java:1.11.4"))
         }
     }
 
     constraints {
-        add("ktlint", "org.lz4:lz4-java:1.8.1")
+        add("ktlint", "org.lz4:lz4-java:1.11.4")
         add("ktlint", "com.google.guava:guava:33.7.2-jre")
-        add("ktlint", "io.opentelemetry:opentelemetry-api:1.62.0")
+        add("ktlint", "io.opentelemetry:opentelemetry-api:1.67.0")
     }
 
     implementation(platform("tools.jackson:jackson-bom:$jacksonVersion"))
