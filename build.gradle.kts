@@ -15,6 +15,7 @@ version = "${dateFormat.format(Date())}-$gitHash"
 plugins {
     kotlin("jvm")
     kotlin("plugin.serialization")
+    id("org.jmailen.kotlinter")
     id("maven-publish")
 }
 

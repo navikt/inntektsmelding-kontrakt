@@ -6,11 +6,9 @@ import java.math.BigDecimal
 import java.time.LocalDate
 
 class InntektsmeldingTest {
-
     @Test
     fun getRefusjon() {
         val r = Refusjon(BigDecimal.TEN, LocalDate.now())
         assertEquals(BigDecimal.TEN, r.beloepPrMnd)
     }
-
 }
