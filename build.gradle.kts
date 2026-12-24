@@ -73,6 +73,20 @@ dependencies {
     val kotlinxSerializationVersion = "1.13.0"
     val utilsVersion = "0.10.4"
 
+    // Trengs pga. constraints og fordi org.lz4 har blitt flyttet til at.yawk.lz4, men ktlint bruker org.lz4
+    configurations.named("ktlint") {
+        resolutionStrategy.dependencySubstitution {
+            substitute(module("org.lz4:lz4-java"))
+                .using(module("at.yawk.lz4:lz4-java:1.8.1"))
+        }
+    }
+
+    constraints {
+        add("ktlint", "org.lz4:lz4-java:1.8.1")
+        add("ktlint", "com.google.guava:guava:33.7.2-jre")
+        add("ktlint", "io.opentelemetry:opentelemetry-api:1.62.0")
+    }
+
     implementation(platform("tools.jackson:jackson-bom:$jacksonVersion"))
     implementation("tools.jackson.core:jackson-databind")
 
