@@ -84,7 +84,7 @@ dependencies {
     constraints {
         add("ktlint", "org.lz4:lz4-java:1.11.4")
         add("ktlint", "com.google.guava:guava:33.7.2-jre")
-        add("ktlint", "io.opentelemetry:opentelemetry-api:1.67.0")
+        add("ktlint", "io.opentelemetry:opentelemetry-api:1.69.1")
     }
 
     implementation(platform("tools.jackson:jackson-bom:$jacksonVersion"))
