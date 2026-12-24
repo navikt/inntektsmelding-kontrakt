@@ -38,10 +38,9 @@ repositories {
     mavenNav("*")
 }
 
-configure<PublishingExtension> {
+publishing {
     publications {
         create<MavenPublication>("mavenJava") {
-
             pom {
                 name.set("inntektsmelding-kontrakt")
                 description.set("Kontrakt for utveksling av inntektsmelding i PO-Helse")
@@ -61,6 +60,9 @@ configure<PublishingExtension> {
             }
             from(components["java"])
         }
+    }
+    repositories {
+        mavenNav(rootProject.name)
     }
 }
 
