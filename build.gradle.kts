@@ -83,7 +83,7 @@ dependencies {
 
     constraints {
         add("ktlint", "org.lz4:lz4-java:1.11.4")
-        add("ktlint", "com.google.guava:guava:33.7.2-jre")
+        add("ktlint", "com.google.guava:guava:33.8.0-jre")
         add("ktlint", "io.opentelemetry:opentelemetry-api:1.67.0")
     }
 
