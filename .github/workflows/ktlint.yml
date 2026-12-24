@@ -1,0 +1,12 @@
+name: Ktlint
+
+on:
+  pull_request:
+    branches-ignore:
+      - dependabot/**
+
+jobs:
+  ktlint:
+    uses: navikt/hag-workflows/.github/workflows/ktlint.yml@main
+    with:
+      ktlint-version: 2.0.0
